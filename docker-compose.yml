@@ -1,0 +1,22 @@
+version: "3.9"
+
+services:
+  event-server:
+    image: santu7063/node-dummy-event-server:latest
+    container_name: event-server
+    ports:
+      - "5002:5002"
+    environment:
+      NUMBER_OF_EVENT_PER_SECOND: 30
+    volumes:
+      - event-data:/app/event
+    networks:
+      - shared-net
+    restart: unless-stopped
+
+volumes:
+  event-data:
+
+networks:
+  shared-net:
+    external: true
